@@ -40,11 +40,10 @@ df = pd.read_csv("https://raw.githubusercontent.com/lorenacorreazamudio/web-perf
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env && chmod 600 .env   # solo si vas a recolectar localmente
 jupyter lab Web_Performance_AI.ipynb
 ```
 
-El archivo `.env` nunca se sube al repositorio (está en `.gitignore`).
+En modo `analizar` (por defecto) el cuaderno lee el dataset desde GitHub: no necesita la API key ni archivos locales. La recolección la hace solo GitHub Actions.
 
 ## Limitaciones del programador
 
