@@ -54,7 +54,7 @@ jobs:
           WPAI_SOLO_PILOTO: ${{ vars.WPAI_SOLO_PILOTO || '1' }}
           WPAI_CORRIDAS_DIARIAS: ${{ vars.WPAI_CORRIDAS_DIARIAS || '1' }}
           WPAI_FUENTE: local
-          WPAI_TRABAJADORES: ${{ vars.WPAI_TRABAJADORES || '8' }}
+          WPAI_TRABAJADORES: ${{ vars.WPAI_TRABAJADORES || '10' }}
           WPAI_FRECUENCIA_HORAS: "2"
           WPAI_VERIFICAR: "0"
         run: |
