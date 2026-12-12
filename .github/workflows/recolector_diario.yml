@@ -56,7 +56,6 @@ jobs:
           WPAI_FUENTE: local
           WPAI_TRABAJADORES: ${{ vars.WPAI_TRABAJADORES || '16' }}
           WPAI_FRECUENCIA_HORAS: "2"
-          WPAI_VERIFICAR: "0"
           WPAI_LIMITE_MINUTOS: "80"
         run: |
           jupyter nbconvert --to notebook --execute Web_Performance_AI.ipynb \
