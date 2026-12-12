@@ -1,0 +1,21 @@
+website_id,nombre,pais,url_home,categoria,plataforma_hipotesis,piloto,notas
+alkosto,Alkosto,CO,https://www.alkosto.com/,Tecnología y electrodomésticos,SAP Commerce (a verificar),si,Declarar en el informe si existe relación laboral con la empresa
+exito,Éxito,CO,https://www.exito.com/,Retail multicategoría,VTEX (a verificar),si,
+falabella_co,Falabella Colombia,CO,https://www.falabella.com.co/falabella-co,Retail multicategoría,Desarrollo propio (a verificar),si,
+mercadolibre_co,Mercado Libre Colombia,CO,https://www.mercadolibre.com.co/,Marketplace,Desarrollo propio (a verificar),no,Posible protección anti-bots; probar en el piloto ampliado
+homecenter_co,Homecenter,CO,https://www.homecenter.com.co/homecenter-co/,Hogar y construcción,Desarrollo propio (a verificar),no,
+olimpica,Olímpica,CO,https://www.olimpica.com/,Supermercado y retail,VTEX (a verificar),no,
+jumbo_co,Tiendas Jumbo,CO,https://www.tiendasjumbo.co/,Supermercado y retail,VTEX (a verificar),no,
+panamericana,Panamericana,CO,https://www.panamericana.com.co/,Libros y papelería,VTEX (a verificar),no,
+arturocalle,Arturo Calle,CO,https://www.arturocalle.com/,Moda,VTEX (a verificar),no,
+tennis_co,Tennis,CO,https://www.tennis.com.co/,Moda,A verificar,no,
+ktronix,Ktronix,CO,https://www.ktronix.com/,Tecnología,SAP Commerce (a verificar),no,Mismo grupo que Alkosto: puede inducir dependencia entre sitios
+ikea_us,IKEA Estados Unidos,US,https://www.ikea.com/us/en/,Hogar,Desarrollo propio (a verificar),si,
+gymshark,Gymshark,GB,https://www.gymshark.com/,Moda deportiva,Shopify (a verificar),si,
+allbirds,Allbirds,US,https://www.allbirds.com/,Calzado,Shopify (a verificar),si,
+bestbuy,Best Buy,US,https://www.bestbuy.com/,Tecnología,Desarrollo propio (a verificar),no,Posible protección anti-bots
+target,Target,US,https://www.target.com/,Retail multicategoría,Desarrollo propio (a verificar),no,
+decathlon_us,Decathlon Estados Unidos,US,https://www.decathlon.com/,Deportes,Shopify (a verificar),no,
+zara_co,Zara Colombia,CO,https://www.zara.com/co/,Moda,Desarrollo propio (a verificar),no,
+nike_us,Nike,US,https://www.nike.com/,Moda deportiva,Desarrollo propio (a verificar),no,
+ebay_us,eBay,US,https://www.ebay.com/,Marketplace,Desarrollo propio (a verificar),no,

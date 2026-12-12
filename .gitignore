@@ -1,0 +1,11 @@
+# Credenciales y entornos locales
+.env
+.venv/
+# Los JSON crudos se publican como archivos diarios del release "datos-crudos"
+datos/crudo/
+*.tar.gz
+ejecucion_diaria.ipynb
+logs/
+.ipynb_checkpoints/
+.DS_Store
+_local_anterior/
