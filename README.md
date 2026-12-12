@@ -1,5 +1,7 @@
 # Web Performance AI
 
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lorenacorreazamudio/web-performance-ai/blob/main/Web_Performance_AI.ipynb)
+
 Proyecto final de Aprendizaje de Máquina I, Maestría en Inteligencia Artificial, Universidad de La Sabana.
 
 **Pregunta:** ¿es posible anticipar el deterioro del rendimiento web (LCP del día siguiente) con modelos de aprendizaje automático entrenados solo con mediciones públicas de Lighthouse?
