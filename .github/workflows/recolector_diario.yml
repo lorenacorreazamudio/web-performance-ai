@@ -1,12 +1,12 @@
-# Recolector diario de PageSpeed Insights para Web Performance AI.
+# Recolector de PageSpeed Insights para Web Performance AI (una ronda cada 2 horas).
 # Ejecuta la sección de recolección del mismo cuaderno (modo "recolectar"),
-# guarda las tablas en el repositorio y los JSON crudos como archivo del día
+# guarda las tablas en el repositorio y los JSON crudos (todas las rondas del día) como archivo del día
 # en el release "datos-crudos".
-name: Recolector diario PSI
+name: Recolector PSI cada 2 horas
 
 on:
   schedule:
-    - cron: "17 11 * * *"      # 06:17 hora de Colombia (11:17 UTC)
+    - cron: "17 */2 * * *"     # minuto 17 de cada hora par UTC (impar en Colombia): 12 rondas por día
   workflow_dispatch:
     inputs:
       modo:
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   recolectar:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 100          # una ronda debe terminar antes de la siguiente
     env:
       GH_TOKEN: ${{ github.token }}
       WPAI_RUTA_DATOS: datos
@@ -54,7 +54,9 @@ jobs:
           WPAI_SOLO_PILOTO: ${{ vars.WPAI_SOLO_PILOTO || '1' }}
           WPAI_CORRIDAS_DIARIAS: ${{ vars.WPAI_CORRIDAS_DIARIAS || '1' }}
           WPAI_FUENTE: local
-          WPAI_TRABAJADORES: ${{ vars.WPAI_TRABAJADORES || '6' }}
+          WPAI_TRABAJADORES: ${{ vars.WPAI_TRABAJADORES || '8' }}
+          WPAI_FRECUENCIA_HORAS: "2"
+          WPAI_VERIFICAR: "0"
         run: |
           jupyter nbconvert --to notebook --execute Web_Performance_AI.ipynb \
             --output ejecucion_diaria.ipynb --ExecutePreprocessor.timeout=-1
@@ -76,7 +78,7 @@ jobs:
           git config user.name "recolector-wpai"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add datos/registro datos/tabular datos/reportes || true
-          git commit -m "Ronda $(TZ=America/Bogota date +%F)" || echo "Sin cambios"
+          git commit -m "Ronda $(TZ=America/Bogota date +%FT%H:%M)" || echo "Sin cambios"
           git pull --rebase && git push
 
       - name: Conservar el cuaderno ejecutado (14 días)

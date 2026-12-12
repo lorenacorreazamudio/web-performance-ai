@@ -2,11 +2,11 @@ website_id,nombre,pais,url_home,categoria,plataforma_hipotesis,piloto,notas
 alkosto,Alkosto,CO,https://www.alkosto.com/,Tecnología y electrodomésticos,SAP Commerce (a verificar),si,Declarar en el informe si existe relación laboral con la empresa
 exito,Éxito,CO,https://www.exito.com/,Retail multicategoría,VTEX (a verificar),si,
 falabella_co,Falabella Colombia,CO,https://www.falabella.com.co/falabella-co,Retail multicategoría,Desarrollo propio (a verificar),si,
-mercadolibre_co,Mercado Libre Colombia,CO,https://www.mercadolibre.com.co/,Marketplace,Desarrollo propio (a verificar),no,Posible protección anti-bots; probar en el piloto ampliado
-homecenter_co,Homecenter,CO,https://www.homecenter.com.co/homecenter-co/,Hogar y construcción,Desarrollo propio (a verificar),no,
-olimpica,Olímpica,CO,https://www.olimpica.com/,Supermercado y retail,VTEX (a verificar),no,
-jumbo_co,Tiendas Jumbo,CO,https://www.tiendasjumbo.co/,Supermercado y retail,VTEX (a verificar),no,
-panamericana,Panamericana,CO,https://www.panamericana.com.co/,Libros y papelería,VTEX (a verificar),no,
+mercadolibre_co,Mercado Libre Colombia,CO,https://www.mercadolibre.com.co/,Marketplace,Desarrollo propio (a verificar),si,Posible protección anti-bots; probar en el piloto ampliado
+homecenter_co,Homecenter,CO,https://www.homecenter.com.co/homecenter-co/,Hogar y construcción,Desarrollo propio (a verificar),si,
+olimpica,Olímpica,CO,https://www.olimpica.com/,Supermercado y retail,VTEX (a verificar),si,
+jumbo_co,Tiendas Jumbo,CO,https://www.jumbocolombia.com/,Supermercado y retail,VTEX (a verificar),si,tiendasjumbo.co redirige a jumbocolombia.com
+panamericana,Panamericana,CO,https://www.panamericana.com.co/,Libros y papelería,VTEX (a verificar),si,
 arturocalle,Arturo Calle,CO,https://www.arturocalle.com/,Moda,VTEX (a verificar),no,
 tennis_co,Tennis,CO,https://www.tennis.com.co/,Moda,A verificar,no,
 ktronix,Ktronix,CO,https://www.ktronix.com/,Tecnología,SAP Commerce (a verificar),no,Mismo grupo que Alkosto: puede inducir dependencia entre sitios
@@ -19,3 +19,5 @@ decathlon_us,Decathlon Estados Unidos,US,https://www.decathlon.com/,Deportes,Sho
 zara_co,Zara Colombia,CO,https://www.zara.com/co/,Moda,Desarrollo propio (a verificar),no,
 nike_us,Nike,US,https://www.nike.com/,Moda deportiva,Desarrollo propio (a verificar),no,
 ebay_us,eBay,US,https://www.ebay.com/,Marketplace,Desarrollo propio (a verificar),no,
+haceb,Haceb,CO,https://www.haceb.com/,Electrodomésticos (fabricante),VTEX (a verificar),si,
+samsung_co,Samsung Colombia,CO,https://www.samsung.com/co/,Tecnología (fabricante),Desarrollo propio (a verificar),si,
