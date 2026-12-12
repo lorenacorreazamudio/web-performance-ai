@@ -1,0 +1,45 @@
+variable,tipo,unidad,origen,descripcion
+medicion_id,metadato,texto,construido,fecha_ronda__url_id__device__rN
+fecha_ronda,metadato,fecha,construido,Día de la ronda en hora de Colombia
+corrida,metadato,entero,construido,Número de corrida dentro del día
+website_id,metadato,texto,inventario,Identificador del comercio
+url_id,metadato,texto,inventario,Identificador de la página
+page_type,metadato,categoría,inventario,"home, plp o pdp"
+categoria,metadato,categoría,inventario,Categoría comercial del sitio
+pais,metadato,categoría,inventario,País del comercio
+device,metadato,categoría,parámetro strategy,mobile o desktop
+timestamp_utc,metadato,fecha-hora UTC,lighthouseResult.fetchTime,Momento de la medición
+lighthouse_version,metadato,texto,lighthouseResult.lighthouseVersion,Versión de Lighthouse
+form_factor,metadato,texto,configSettings.formFactor,Dispositivo emulado
+throttling_method,metadato,texto,configSettings.throttlingMethod,Método de limitación
+benchmark_index,metadato,índice,environment.benchmarkIndex,Potencia de CPU del servidor de medición
+final_url,metadato,texto,lighthouseResult.finalUrl,URL tras redirecciones
+runtime_error,metadato,texto,lighthouseResult.runtimeError.code,"Error de Lighthouse, si hubo"
+collection_status,metadato,categoría,recolector,"ok, error o error_lighthouse"
+lcp,laboratorio,ms,audits['largest-contentful-paint'].numericValue,Largest Contentful Paint (objetivo)
+fcp,laboratorio,ms,audits['first-contentful-paint'].numericValue,First Contentful Paint
+speed_index,laboratorio,ms,audits['speed-index'].numericValue,Speed Index
+tbt,laboratorio,ms,audits['total-blocking-time'].numericValue,Total Blocking Time (no es INP)
+cls,laboratorio,sin unidad,audits['cumulative-layout-shift'].numericValue,Cumulative Layout Shift durante la carga
+ttfb,laboratorio,ms,audits['metrics'].details.items[0].timeToFirstByte,Time to First Byte
+tti,laboratorio,ms,audits['interactive'].numericValue,Time to Interactive
+performance_score,laboratorio,0-100,categories.performance.score × 100,Puntuación agregada; no usar como predictor contemporáneo
+lcp_load_delay,laboratorio,ms,audits['metrics'] lcpLoadDelay,Fase del LCP: retraso de carga
+lcp_load_duration,laboratorio,ms,audits['metrics'] lcpLoadDuration,Fase del LCP: duración de carga
+lcp_render_delay,laboratorio,ms,audits['metrics'] lcpRenderDelay,Fase del LCP: retraso de renderizado
+total_bytes,diagnóstico,bytes,audits['total-byte-weight'].numericValue,Peso total transferido
+javascript_bytes,diagnóstico,bytes,resource-summary script.transferSize,Peso de JavaScript transferido
+css_bytes,diagnóstico,bytes,resource-summary stylesheet.transferSize,Peso de CSS transferido
+image_bytes,diagnóstico,bytes,resource-summary image.transferSize,Peso de imágenes transferido
+font_bytes,diagnóstico,bytes,resource-summary font.transferSize,Peso de fuentes transferido
+total_requests,diagnóstico,conteo,resource-summary total.requestCount,Número de solicitudes
+javascript_requests,diagnóstico,conteo,resource-summary script.requestCount,Solicitudes de JavaScript
+third_party_requests,diagnóstico,conteo,resource-summary third-party.requestCount,Solicitudes a terceros
+third_party_bytes,diagnóstico,bytes,resource-summary third-party.transferSize,Bytes de terceros
+dom_elements,diagnóstico,elementos,dom-size-insight (LH13) o dom-size,Elementos del DOM
+unused_javascript_bytes,diagnóstico,bytes,unused-javascript.details.overallSavingsBytes,Ahorro estimado por JS no usado
+unused_css_bytes,diagnóstico,bytes,unused-css-rules.details.overallSavingsBytes,Ahorro estimado por CSS no usado
+main_thread_time,diagnóstico,ms,audits['mainthread-work-breakdown'].numericValue,Trabajo del hilo principal
+bootup_time,diagnóstico,ms,audits['bootup-time'].numericValue,Tiempo de ejecución de JavaScript
+num_tasks_over_50ms,diagnóstico,conteo,diagnostics numTasksOver50ms,Tareas largas
+campo_url_*_p75 / campo_origen_*_p75,campo,según métrica,loadingExperience / originLoadingExperience,Percentil 75 de CrUX (28 días); solo contexto
