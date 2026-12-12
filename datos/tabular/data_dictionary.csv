@@ -1,10 +1,11 @@
 variable,tipo,unidad,origen,descripcion
-medicion_id,metadato,texto,construido,fecha_ronda__url_id__device__rN
+medicion_id,metadato,texto,construido,ronda_id__url_id__device__rN
+ronda_id,metadato,texto,construido,"Fecha y bloque horario de inicio de la ronda (AAAA-MM-DDTHH, hora de Colombia)"
 fecha_ronda,metadato,fecha,construido,Día de la ronda en hora de Colombia
-corrida,metadato,entero,construido,Número de corrida dentro del día
+corrida,metadato,entero,construido,Número de corrida dentro de la ronda
 website_id,metadato,texto,inventario,Identificador del comercio
 url_id,metadato,texto,inventario,Identificador de la página
-page_type,metadato,categoría,inventario,"home, plp o pdp"
+page_type,metadato,categoría,inventario,"home, ofertas, plp, pdp, srp o contenido"
 categoria,metadato,categoría,inventario,Categoría comercial del sitio
 pais,metadato,categoría,inventario,País del comercio
 device,metadato,categoría,parámetro strategy,mobile o desktop
