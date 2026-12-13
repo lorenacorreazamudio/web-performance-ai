@@ -29,6 +29,8 @@ jobs:
       WPAI_RUTA_DATOS: datos
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # siempre la última versión: una corrida en cola no parte de un commit viejo
 
       - uses: actions/setup-python@v5
         with:
@@ -79,7 +81,17 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add datos/registro datos/tabular datos/reportes || true
           git commit -m "Ronda $(TZ=America/Bogota date +%FT%H:%M)" || echo "Sin cambios"
-          git pull --rebase && git push
+          # Si otra ronda guardó mientras esta corría, se integra su commit; ante conflicto en los datos,
+          # se reconstruye el commit sobre la versión remota conservando las tablas de esta corrida
+          # (el cuaderno consolida todas las rondas del día, así que su versión es la más completa).
+          if ! git pull --rebase; then
+            git rebase --abort
+            git fetch origin main
+            git reset -q origin/main      # solo se vuelven a agregar los datos; el resto queda como en remoto
+            git add -A datos/registro datos/tabular datos/reportes
+            git commit -m "Ronda $(TZ=America/Bogota date +%FT%H:%M) (reintegrada)" || true
+          fi
+          git push
 
       - name: Conservar el cuaderno ejecutado (14 días)
         if: always()
