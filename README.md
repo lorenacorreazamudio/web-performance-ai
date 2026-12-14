@@ -12,7 +12,7 @@ Todo el código, los resultados y su interpretación están en [`Web_Performance
 
 - **Muestra:** 13 comercios electrónicos × 12 URLs (home, ofertas, 4 PLP, 4 PDP, SRP y contenido) × 2 dispositivos (mobile y desktop) = 312 mediciones por ronda.
 - **Ciclo:** un día completo con una ronda cada 2 horas: 16 rondas entre el 12 de diciembre (14 h) y el 13 de diciembre de 2026 (20 h), hora de Colombia. Así cada tienda, tipo de página y dispositivo tiene varias mediciones repartidas en todas las franjas del día, de las que se obtiene un valor típico y las series temporales para el pronóstico.
-- **Fuente:** PageSpeed Insights API v5 (Lighthouse 13), ejecutada por el flujo [`recolector_diario.yml`](.github/workflows/recolector_diario.yml) de GitHub Actions con el mismo cuaderno en modo `recolectar`. El flujo está desactivado desde el cierre de la recolección.
+- **Fuente:** API pública de PageSpeed Insights v5 (Lighthouse 13.7.0), consumida desde GitHub Actions con la clave guardada como secreto cifrado del repositorio. La sección 10 del cuaderno describe el proceso y la metodología. La recolección terminó; el código del recolector ya no está en el cuaderno y se conserva en el historial del repositorio (commit `11987d8`).
 
 ## Dataset
 
@@ -37,8 +37,3 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 jupyter lab Web_Performance_AI.ipynb
 ```
-
-## Volver a recolectar
-
-1. **Settings → Secrets and variables → Actions**: secreto `PSI_API_KEY` con una clave de PageSpeed Insights (nunca en el código).
-2. **Actions → Recolector PSI cada 2 horas → Enable workflow** y luego **Run workflow** (modo `recolectar`). Una corrida por bloque de 2 horas.
