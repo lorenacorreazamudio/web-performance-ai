@@ -2,40 +2,33 @@
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lorenacorreazamudio/web-performance-ai/blob/main/Web_Performance_AI.ipynb)
 
-Proyecto final de Aprendizaje de Máquina I, Maestría en Inteligencia Artificial, Universidad de La Sabana.
+Proyecto final de Aprendizaje de Máquina I, Maestría en Inteligencia Artificial, Universidad de La Sabana. Wendy Lorena Correa y Jorge Andrés Jiménez.
 
-**Pregunta:** ¿es posible anticipar el deterioro del rendimiento web (LCP del día siguiente) con modelos de aprendizaje automático entrenados solo con mediciones públicas de Lighthouse?
+**Pregunta:** ¿es posible anticipar el rendimiento web (LCP de la siguiente ronda de medición) y su deterioro con modelos de aprendizaje automático entrenados solo con mediciones públicas de Lighthouse?
 
-Todo el código está en [`Web_Performance_AI.ipynb`](Web_Performance_AI.ipynb). GitHub Actions solo ejecuta ese cuaderno cada día en modo `recolectar`.
+Todo el código, los resultados y su interpretación están en [`Web_Performance_AI.ipynb`](Web_Performance_AI.ipynb), que se entrega ya ejecutado. Para volver a ejecutarlo basta con abrirlo en Colab y elegir *Ejecutar todas*: no necesita API key ni archivos locales.
 
-## Cómo funciona
+## Diseño de la recolección
 
-1. Cada día a las 6:17 a. m. (hora de Colombia), el flujo [`recolector_diario.yml`](.github/workflows/recolector_diario.yml) llama a la PageSpeed Insights API para cada URL de `datos/inventario/urls.csv`, en mobile y desktop.
-2. Guarda en el repositorio el dataset consolidado, la tabla del día, la bitácora de intentos y los reportes de calidad.
-3. Publica los JSON originales del día, comprimidos, en el release `datos-crudos`.
-4. El cuaderno, en modo `analizar`, lee el dataset por URL. No necesita la API ni archivos locales.
+- **Muestra:** 13 comercios electrónicos × 12 URLs (home, ofertas, 4 PLP, 4 PDP, SRP y contenido) × 2 dispositivos (mobile y desktop) = 312 mediciones por ronda.
+- **Ciclo:** un día completo con una ronda cada 2 horas: 16 rondas entre el 12 de diciembre (14 h) y el 13 de diciembre de 2026 (20 h), hora de Colombia. Así cada tienda, tipo de página y dispositivo tiene varias mediciones repartidas en todas las franjas del día, de las que se obtiene un valor típico y las series temporales para el pronóstico.
+- **Fuente:** PageSpeed Insights API v5 (Lighthouse 13), ejecutada por el flujo [`recolector_diario.yml`](.github/workflows/recolector_diario.yml) de GitHub Actions con el mismo cuaderno en modo `recolectar`. El flujo está desactivado desde el cierre de la recolección.
 
 ## Dataset
 
+El cuaderno lee la versión final fijada en el commit `11987d8`, de modo que los resultados son reproducibles.
+
 | Archivo | URL directa |
 | --- | --- |
-| Dataset consolidado | `https://raw.githubusercontent.com/lorenacorreazamudio/web-performance-ai/main/datos/tabular/web_performance_dataset.csv` |
-| Inventario de URLs | `https://raw.githubusercontent.com/lorenacorreazamudio/web-performance-ai/main/datos/inventario/urls.csv` |
+| Dataset consolidado | `https://raw.githubusercontent.com/lorenacorreazamudio/web-performance-ai/11987d8e9842690aa32e6f634cfe9b441ae39e51/datos/tabular/web_performance_dataset.csv` |
+| Diccionario de datos | `datos/tabular/data_dictionary.csv` |
+| Inventario de URLs | `datos/inventario/urls.csv` y `datos/inventario/websites.csv` |
 | JSON crudos | Release `datos-crudos`, un `crudo_AAAA-MM-DD.tar.gz` por día |
 
 ```python
 import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/lorenacorreazamudio/web-performance-ai/main/datos/tabular/web_performance_dataset.csv")
+df = pd.read_csv("https://raw.githubusercontent.com/lorenacorreazamudio/web-performance-ai/11987d8e9842690aa32e6f634cfe9b441ae39e51/datos/tabular/web_performance_dataset.csv")
 ```
-
-## Configuración del recolector (una sola vez)
-
-1. **Settings → Secrets and variables → Actions → New repository secret**: nombre `PSI_API_KEY`, valor: tu clave de PageSpeed Insights.
-2. Pestaña **Variables** (opcional):
-   - `WPAI_SOLO_PILOTO`: `1` durante el piloto (por defecto), `0` para la muestra completa.
-   - `WPAI_CORRIDAS_DIARIAS`: `1` (por defecto) o `3`, según la repetibilidad medida en el piloto.
-   - `WPAI_TRABAJADORES`: solicitudes simultáneas (por defecto 6).
-3. **Actions → Recolector diario PSI → Run workflow**. El primer día del piloto elige el modo `piloto_repetibilidad`.
 
 ## Trabajar en tu computador
 
@@ -45,8 +38,7 @@ pip install -r requirements.txt
 jupyter lab Web_Performance_AI.ipynb
 ```
 
-En modo `analizar` (por defecto) el cuaderno lee el dataset desde GitHub: no necesita la API key ni archivos locales. La recolección la hace solo GitHub Actions.
+## Volver a recolectar
 
-## Limitaciones del programador
-
-GitHub puede retrasar los flujos programados en horas de alta demanda, y desactiva los programados en repositorios sin actividad durante 60 días. Revisa la pestaña Actions cada mañana; si una ronda falla, ejecútala a mano: solo pide lo que falta.
+1. **Settings → Secrets and variables → Actions**: secreto `PSI_API_KEY` con una clave de PageSpeed Insights (nunca en el código).
+2. **Actions → Recolector PSI cada 2 horas → Enable workflow** y luego **Run workflow** (modo `recolectar`). Una corrida por bloque de 2 horas.
